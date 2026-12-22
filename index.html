@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavement Atlas · Maintenance priorities</title>
+<style>*{box-sizing:border-box} :root{--ink:#142f40;--teal:#037b72;--muted:#536979;--edge:#dbe3e7;--paper:#f4f7f9;color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper)} body,h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}button{border:none;cursor:pointer;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 11px;white-space:nowrap;font-weight:600;font-size:.9rem;border-radius:8px}button:not(:disabled):hover{background:#e1eef1}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #fb9519;outline-offset:2px}i{display:inline-flex;align-items:center}i svg{height:19px;width:19px} [hidden]{display:none!important}.wrap{max-width:1550px;margin:auto;width:92%}header{background:#102c3f;color:white}.bar,.brand,nav,.tools,.title,.titleline,.sub,.head,h2,.modes,.legend,.legend span,.switchline,.total,.buttons,footer,#curvelegend{display:flex;align-items:center}.bar{height:72px;gap:5vw}.brand{gap:12px;font-size:1.3rem;font-weight:700;letter-spacing:-.65px;white-space:nowrap}nav{height:100%;gap:12px}nav button{height:100%;border-radius:0;border-bottom:3px solid transparent;color:#c1d1dc;padding:3px 12px 0;font-size:.95rem}nav button.active{border-color:#57d7c4;color:#fff}nav button.active i{color:#57d7c4}header button:not(:disabled):hover{background:#224359;color:white}.tools{margin-left:auto;gap:12px}.export{border:1px solid #5c7180;padding:9px 14px}.title,.head,.switchline,footer{justify-content:space-between;gap:12px}.title{padding:28px 0 24px;flex-wrap:wrap}h1{font-size:clamp(1.7rem,2.5vw,2.12rem);letter-spacing:-1.2px;line-height:1.22}.titleline{gap:16px;flex-wrap:wrap}.badge{border-radius:6px;background:#fff0cf;padding:4px 9px;color:#8f5300;font-size:.8rem;font-weight:600}.sub{gap:9px;color:var(--muted);margin-top:7px;font-size:.94rem}.sub i svg{height:17px;width:17px}.modes{background:#e5ecf0;padding:4px;border-radius:11px;gap:4px}.modes button{padding:9px 20px;color:var(--muted)}.modes .on{background:white;color:#153449;box-shadow:0 1px 4px #1a435521}.layout{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(367px,1fr);gap:20px}.card{background:white;border-radius:16px;border:1px solid var(--edge);box-shadow:0 2px 5px #0e384506;min-width:0;overflow:hidden}.mapcard{position:relative;min-height:370px;display:flex;flex-direction:column}#map{background:#e6e9e3;position:absolute;inset:0 0 49px;overflow:hidden;touch-action:pan-y;user-select:none}#map svg{width:100%;height:100%;display:block}#map g[role]{cursor:pointer}#map g[role]:hover rect,#map g[role]:focus rect{stroke:#d48911;stroke-width:3}#map g[role]:focus{outline:none}.maptools{position:absolute;top:15px;right:15px;display:grid;background:white;border-radius:8px;box-shadow:0 1px 6px #15324330}.maptools button{padding:9px;border-radius:6px}.maptools button+button{border-top:1px solid #dbe4e7}.mapcap{position:absolute;right:10px;bottom:58px;font-size:12px;color:#435465;background:#fffd;padding:2px 6px;border-radius:3px}.legend{margin-top:auto;height:49px;justify-content:space-between;padding:0 20px;gap:12px;font-size:.87rem;color:#405868}.legend span{gap:8px}.legend em{width:16px;height:12px;background:#fff5da;border:2px solid #d38513;border-radius:3px}#unrank em{background:#909ba7;border:0}.legend b{background:linear-gradient(90deg,#97d9cd,#0f998b,#064a51);width:clamp(52px,8vw,126px);height:9px;border-radius:4px}
+.controls,.inspect,.rank,.padded{padding:20px 24px}.controls{display:flex;flex-direction:column;justify-content:space-between}.head{min-height:32px}h2{font-size:1.17rem;letter-spacing:-.4px;gap:10px}h2 i{color:var(--teal)}.link{color:var(--teal);padding:5px;gap:6px}.link svg{width:16px;height:16px}.weight{display:block;margin:12px 0}.weight>span{display:flex;align-items:center;gap:9px;font-weight:500;font-size:.96rem}.weight strong{margin-left:auto;color:var(--co)}.dot{height:10px;width:10px;border-radius:50%;display:inline-block;background:var(--co);flex-shrink:0}input[type=range]{width:100%;cursor:pointer;appearance:none;background:transparent;display:block;height:20px;margin:5px 0 0}input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--co) 0 var(--val),#e5ecef var(--val) 100%);height:6px;border-radius:4px}input[type=range]::-webkit-slider-thumb{appearance:none;background:white;border:3px solid var(--co);box-shadow:0 1px 4px #17314326;border-radius:50%;width:17px;height:17px;margin-top:-5.5px}input[type=range]::-moz-range-thumb{border:3px solid var(--co);background:#fff;border-radius:50%}input[type=range]::-moz-range-track{height:6px;background:linear-gradient(to right,var(--co) 0 var(--val),#e5ecef var(--val) 100%)}.switchline{color:var(--muted);font-size:.88rem;border-top:1px solid var(--edge);padding:10px 0}.total{gap:4px;color:#006e58;font-weight:700}.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scenarios button,.buttons button{border:1px solid #ccd8df;font-size:.875rem;padding:9px 6px}.scenarios .chosen{background:#e5f6f2;border-color:#92cfc3;color:#01685c}.controls.off #ranges{opacity:.6}.rank{padding:18px 0 0}.rank .head{padding:0 22px 13px}#count{font-size:.87rem;color:var(--muted)}.row{display:grid;grid-template-columns:.55fr 1.35fr 1.1fr 1fr 1.65fr;align-items:center;text-align:left;gap:10px;width:100%;border-top:1px solid #e5eaed;padding:12px 24px;font-weight:500;border-radius:0;font-size:.95rem}.row.labels,.grid.labels,th{background:#f6f8fa;color:var(--muted);font-size:.845rem;font-weight:600;padding-top:9px;padding-bottom:9px}.row.selected{background:#e6f6f2;box-shadow:inset 4px 0 #008679}.row strong{display:flex;gap:9px;align-items:center}.meter{display:flex;align-items:center;gap:10px}.meter span{background:#dfe9e9;height:8px;flex:1;border-radius:10px}.meter b{display:block;height:100%;border-radius:10px}.meter strong{justify-content:end;min-width:35px}.note{display:flex;align-items:flex-start;gap:9px;padding:14px 21px;border-top:1px solid var(--edge);color:#325366;font-size:.92rem;background:#f8fafb}.note i{color:#157e7b;margin-top:1px}.inspect .head{margin-bottom:12px}#score{color:#00766b;font-size:1.15rem}.grid{display:grid;grid-template-columns:1.25fr 1fr .85fr .85fr;text-align:right;font-size:.93rem;padding:10px 0;border-bottom:1px solid #e6ecef;align-items:center;gap:6px}.grid span:first-child{text-align:left}.grid.labels{background:none}.grid i{margin-right:8px}.stack{display:flex;height:12px;background:#ecf0f2;overflow:hidden;border-radius:4px;margin:16px 0 8px}.detail{font-size:.86rem;color:var(--muted)}footer{padding:18px 0 24px;font-size:.85rem;color:var(--muted)}
+dialog{padding:26px;max-width:min(560px,93vw);color:var(--ink);border:0;border-radius:16px}dialog::backdrop{background:#0b233871}h3{font-size:1rem;margin-top:20px}p{margin:10px 0;color:#445d6e;line-height:1.6}a{color:#02796b}.ref{font-size:.9rem}.padded+.padded{margin-top:20px}.padded{padding:24px 28px}.scroll{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;margin:16px 0;white-space:nowrap}th,td{padding:12px;border-bottom:1px solid var(--edge)}td input{border:1px solid #c3d0d8;padding:10px;width:100%;min-width:105px;border-radius:6px}.buttons{gap:10px;flex-wrap:wrap}.buttons button{padding:10px 16px}.primary{color:white;background:var(--teal)}.primary:hover{background:#115562!important}#notice{color:#ad4408}#plot{max-width:970px;margin:0 auto}#plot svg{width:100%}#curvelegend{justify-content:center;gap:22px;margin-bottom:20px;font-size:.95rem}#curvelegend i{margin-right:7px}.padded .note{background:#edf7f6;border:0;border-radius:8px}
+@media(max-width:1100px){.wrap{width:95%}.bar{gap:2vw}nav,.tools{gap:2px}.layout{gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(345px,1fr)}.controls,.inspect{padding:17px}.row{padding:12px 15px}.legend{padding:0 12px;gap:7px}.brand{font-size:1.1rem}.tools button{padding:9px}.legend span{gap:5px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.bar{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}.brand{font-size:1.18rem}nav{order:3;width:100%;height:50px;justify-content:space-between;margin-top:4px}nav button{font-size:.88rem}.mapcard{min-height:350px}.title{padding:20px 0}.scenarios button{padding:10px}.wrap{width:94%}.controls{order:2}.rank{order:1}.inspect{order:3}}
+@media(max-width:570px){.tools #how span{display:none}.tools button{font-size:.8rem}.brand{gap:7px;font-size:1.06rem}.brand svg{width:30px}nav button{gap:5px;padding:3px 5px 0}.titleline{gap:8px}.badge{font-size:.75rem}.sub{font-size:.86rem;gap:6px}.modes{width:100%}.modes button{flex:1}.mapcard{min-height:296px}.legend{font-size:.78rem}.legend b{width:42px}.maptools{top:8px;right:8px;display:flex}.maptools button{padding:6px}.row{font-size:.87rem;gap:7px;padding:12px;grid-template-columns:.55fr 1fr .68fr 1fr 1fr}.row.labels{font-size:.78rem}.meter span,.row strong .dot{display:none}.row strong{gap:0}.rank .head,.note{padding-left:13px;padding-right:13px}.padded{padding:17px 13px}h2{font-size:1.06rem}.grid{font-size:.86rem}footer{font-size:.74rem}.scenarios button{white-space:normal;padding:7px 2px}#curvelegend{gap:10px;font-size:.85rem}#plot{overflow:auto}#plot svg{min-width:580px}#unrank{font-size:.72rem}}
+@media print{header,.buttons,footer,.maptools,.scenarios,.link,.modes button:not(.on){display:none}.wrap{width:100%}.layout{grid-template-columns:1.55fr 1fr}.mapcard{min-height:340px}body{zoom:.75}*{print-color-adjust:exact}.card{break-inside:avoid}.scroll{overflow:visible}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#46d5c1"/><path fill="#102c3f" d="M5 29C6 18 20 20 16 7H24C31 17 18 20 23 29Z"/><path stroke="white" stroke-width="1.8" stroke-dasharray="5 3" d="M14 29C13 20 26 17 20 7"/></svg>Pavement Atlas</div>
+<nav><button data-tab="0" class="active"><i data-i="map"></i>Overview</button><button data-tab="1"><i data-i="chart"></i>Sensitivity</button><button data-tab="2"><i data-i="table"></i>Data</button></nav>
+<div class="tools"><button id="how" aria-label="Methodology"><i data-i="book"></i><span>Method</span></button><button class="export" id="csv"><i data-i="download"></i><span>Export CSV</span></button></div>
+</div></header>
+<main class="wrap">
+<div class="title"><div><div class="titleline"><h1 id="heading">Maintenance priorities</h1><span class="badge" id="badge">Illustrative data</span></div>
+<div class="sub"><i data-i="pin"></i>Sample corridor <b>·</b> Eastbound <b>·</b> 3 segments</div></div>
+<div class="modes" id="modes"><button data-mode="mpi" class="on">Combined MPI</button><button data-mode="iri">IRI only</button></div></div>
+<section id="overview" class="layout">
+<div class="card mapcard">
+<div id="map" role="group" aria-label="Schematic eastbound corridor. Select any segment."></div>
+<div class="maptools"><button title="Zoom in" aria-label="Zoom in" id="zin"><i data-i="plus"></i></button><button title="Zoom out" aria-label="Zoom out" id="zout"><i data-i="minus"></i></button><button title="Fit corridor" aria-label="Fit corridor" id="fit"><i data-i="fit"></i></button></div>
+<div class="mapcap">Schematic map</div>
+<div class="legend"><span id="key"></span><span><em></em>Selected</span><span id="unrank"><em></em>Unranked</span></div>
+</div>
+<div class="card controls" id="weights">
+<div class="head"><h2><i data-i="sliders"></i>Criteria weights</h2><button class="link" id="reset"><i data-i="reset"></i>Reset</button></div>
+<div id="ranges"></div>
+<div class="switchline"><span>Keep total at 100%</span><span class="total"><i data-i="check"></i>100%</span></div>
+<div class="scenarios"><button id="base">Table 10 weights</button><button id="test">More weight on IRI</button></div>
+</div>
+<div class="card rank"><div class="head"><h2>Priority ranking</h2><span id="count"></span></div>
+<div role="group" aria-label="Segment ranking" id="rows"></div>
+<div class="note"><i data-i="info"></i><span id="insight" aria-live="polite"></span></div></div>
+<div class="card inspect"><div class="head"><h2 id="seg"></h2><strong id="score"></strong></div>
+<div id="breakdown"></div></div>
+</section>
+<section id="sensitivity" hidden><div class="card padded"><div class="head"><h2>How priorities change with roughness weight</h2></div>
+<p id="expl"></p><div id="plot"></div><div id="curvelegend"></div>
+<div class="note"><i data-i="info"></i><span id="cross"></span></div></div>
+<div class="card padded"><h2>Compare scenarios</h2><div class="scroll" id="compare"></div><p>Each row uses the same inputs and normalization bounds. Select a scenario to inspect it on the overview.</p></div></section>
+<section id="data" hidden><form id="form" class="card padded">
+<div class="head"><h2>Segment inputs</h2><button type="button" id="restore" class="link"><i data-i="reset"></i>Restore example</button></div>
+<p>Edit the three segments or import a CSV. Leave a value blank to mark it unavailable. A feedback score of zero is valid.</p>
+<div class="scroll"><table><thead><tr><th>Segment</th><th>IRI (m/km)</th><th>AADT (vehicles/day)</th><th>Feedback (0–100)</th></tr></thead><tbody id="edit"></tbody></table></div>
+<p id="notice" role="status"></p><div class="buttons"><button class="primary">Apply inputs</button><button type="button" id="import"><i data-i="upload"></i>Import CSV</button><button type="button" id="template">CSV template</button><input id="infile" type="file" accept=".csv,text/csv" hidden></div>
+</form>
+<div class="card padded"><h2>About this example</h2><p>These are the three hypothetical segments from Table 10. The corridor geometry is illustrative and fixed. Editing the data changes the analysis without moving the road.</p><p>Use one row each for A, B and C with the headers <code>segment,iri,aadt,rfs</code>. Enter numbers without thousands separators. The imported values stay in this tab and are cleared when you reload. Export a CSV to keep your results.</p></div></section>
+<footer><span>Research prototype &nbsp;·&nbsp; Illustrative corridor</span><button id="print" class="link"><i data-i="print"></i>Print view</button></footer></main>
+<dialog id="method"><div class="head"><h2>How the ranking works</h2><button aria-label="Close" onclick="this.closest('dialog').close()"><i data-i="close"></i></button></div>
+<h3>1. Compare the inputs</h3><p>IRI is measured pavement roughness in m/km. AADT is annual average daily traffic. The road-user feedback score (RFS) combines discomfort and the share of respondents reporting concerns. Higher values increase priority.</p>
+<h3>2. Put scores on a common scale</h3><p>For IRI and AADT, score = 100 × (value − minimum) / (maximum − minimum). Bounds use all valid inputs for each criterion and remain fixed across scenarios. RFS is already on a 0–100 scale. Zero on a normalized scale means the sample minimum.</p>
+<h3>3. Calculate priority</h3><p>MPI = (IRI score × IRI weight + traffic score × traffic weight + RFS × feedback weight) / 100, using percentage weights. Rank highest first. Ties share a rank. Rankings use unrounded values.</p>
+<p>The starting weights (50%, 30%, 20%) are illustrative. Moving one slider redistributes the balance proportionally between the other two. IRI only ranks measured roughness in descending order.</p>
+<h3>4. Handle incomplete data</h3><p>A missing input excludes that segment from combined ranking. IRI-only ranking requires just IRI. Constant criteria carry no information for comparison, so their weights are redistributed proportionally. If no weighted criterion varies, a combined ranking is unavailable.</p>
+<p>This prototype takes an existing feedback score. It does not process comments, estimate missing data or provide treatment recommendations.</p>
+<p class="ref">Adapted from Zayed et al. (2026), equations 1, 2 and 5, <a href="https://doi.org/10.1007/s44290-026-00445-7" target="_blank" rel="noopener">priority index study</a>. Map and detail views informed by <a href="https://doi.org/10.5194/isprs-archives-XLVIII-4-W18-2025-173-2026" target="_blank" rel="noopener">Karaş et al. (2026)</a>.</p></dialog>
+<script>
+const example=[[2,30000,40],[4,50000,70],[6,10000,90]],base=[50,30,20],test=[55,25,20],ids=['A','B','C']
+function distribute(w,i,v){
+ const a=(i+1)%3,b=(i+2)%3,x=[...w],rest=100-v;
+ x[i]=v;x[a]=Math.round(rest*(w[a]+w[b]===0?.5:w[a]/(w[a]+w[b])));x[b]=rest-x[a];return x
+}
+function calc(input,w,mode='mpi'){
+ const bounds=w.map((_,j)=>{const col=input.map(r=>r[j]).filter(Number.isFinite);return [Math.min(...col),Math.max(...col)]})
+ const weights=w.map((v,j)=>bounds[j][0]<bounds[j][1]?v:0),sum=weights.reduce((a,b)=>a+b,0)
+ const eff=weights.map(v=>sum?100*v/sum:0)
+ const rows=input.map((raw,i)=>{
+ const norm=raw.map((v,j)=>{const [lo,hi]=bounds[j];return v===null?null:j===2?v:hi===lo?0:(v-lo)/(hi-lo)*100})
+ const pts=norm.map((v,j)=>v===null?null:eff[j]*v/100)
+ const score=mode==='iri'?raw[0]:raw.includes(null)||!sum?null:pts.reduce((a,b)=>a+b,0);
+ return {i,raw,norm,pts,score,rank:null}
+ })
+ const sorted=[...rows].sort((a,b)=>(b.score??-1)-(a.score??-1))
+ sorted.forEach((r,j)=>{if(r.score!==null)r.rank=j&&Math.abs(r.score-sorted[j-1].score)<1e-9?sorted[j-1].rank:j+1})
+ return {rows,sorted,eff}
+}
+function validate(j,s){
+ if(!s.trim())return null
+ let n=Number(s);if(!/^(?:\d+\.?\d*|\.\d+)$/.test(s.trim())||!Number.isFinite(n)||n<0||n>Number.MAX_SAFE_INTEGER||(j===1&&!Number.isSafeInteger(n))||(j===2&&n>100))throw Error(['IRI must be a nonnegative number.','AADT must be a nonnegative whole number.','Feedback must be between 0 and 100.'][j]);return n
+}
+function parseCsv(t){
+ const lines=t.trim().split(/\r?\n/).map(l=>l.split(',').map(x=>x.trim().replace(/^"([^"]*)"$/,'$1')))
+ const head=lines.shift().map(s=>s.toLowerCase()),cols=['segment','iri','aadt','rfs'].map(c=>head.indexOf(c))
+ if(cols.includes(-1)||lines.length!==3)throw Error('Use the CSV template with one row for each segment A, B and C.')
+ return ids.map(id=>{let row=lines.find(r=>r[cols[0]]?.toUpperCase()===id);if(!row||row.length!==head.length)throw Error('Check the columns and segment IDs in the CSV.');return cols.slice(1).map((c,j)=>validate(j,row[c]))})
+}
+if(typeof module!='undefined')module.exports={calc,example,base,test,parseCsv,distribute};
+
+</script>
+<script>
+const land=()=>{
+let s=0;function rand(){s=(s*1664525+1013904223)>>>0;return s/4294967296}
+let blocks=''
+for(let i=-4;i<17;i++)for(let j=-5;j<9;j++){
+let x=i*84,y=j*52;blocks+='<rect x="'+x+'" y="'+y+'" width="80" height="48" rx="5" fill="'+(rand()<.065?'#bbd9b9':'#e6e5dc')+'"/>'
+for(let k=0;k<4;k++)if(rand()<.83)blocks+='<rect x="'+(x+6+k*18)+'" y="'+(y+5+rand()*8)+'" width="'+(10+rand()*6)+'" height="'+(15+rand()*19)+'" rx="1" fill="#d4d4ca" opacity=".63"/>'
+}
+const artery="M-50 410 Q220 360 302 235 T720 -45 M-40 224 Q225 321 461 296 T1050 135 M124 500 Q171 293 380 46 L501 -73 M730 500 Q659 276 650 144 T600 -50 M366 -60 Q350 54 530 75 T1050 27 M350 580 Q524 319 909 306 T1170 256 M838 -30 Q753 112 861 214 T917 493"
+const loops="M251 263 C144 256 246 375 269 298 S367 183 306 190 S289 242 315 245 S387 218 396 269 S298 301 287 256 M636 118 C615 40 549 164 630 143 C701 123 725 178 681 200 S604 190 650 152 S744 148 725 85 S662 73 651 116"
+return `<rect x="-500" y="-500" width="2100" height="1500" fill="#e7e9e1"/><g transform="rotate(-18 460 200)"><rect x="-320" y="-380" width="1760" height="1170" fill="#fafaf6"/>${blocks}</g>
+<path fill="#c3ddbf" d="M430 270l37-14 47 29-60 72-71-30zM694 203l62-31 44 64-50 38-48-18zM307 108l46-59 64 39-49 50zM74 389l36-55 43 18-12 52z"/>
+<g fill="none" stroke-linejoin="round"><path d="${artery}" stroke="#d2d3cc" stroke-width="14"/><path d="${artery}" stroke="#fff" stroke-width="11"/><path d="${artery}" stroke="#edece7" stroke-width="2"/>
+<path d="${loops}" stroke="#d2d3cc" stroke-width="9"/><path d="${loops}" stroke="#fff" stroke-width="6"/></g>
+<path fill="#abdce7" stroke="#fff6df" stroke-width="12" d="M-390 -300H580L317 -30 275 6 265 2 171 99 160 93 100 139 69 132 0 184-340 285Z"/>
+<path fill="#e5e5dd" stroke="#f8f8f5" stroke-width="5" d="M-55 104L74 17Q86 9 95 17L99 26 43 67 54 80 124 29 129 36 54 98 39 92-36 146Z"/>
+<path fill="none" stroke="#fff" stroke-width="8" d="M8 197L181 109 304 0"/>
+<path d="M485 499Q480 385 593 403T895 330Q942 294 1200 300" stroke="#afdae6" stroke-width="24" fill="none"/>
+<g fill="#75848a" font-size="14" letter-spacing="2" font-weight="600"><text x="325" y="61">NORTH PARK</text><text x="676" y="310">EAST DISTRICT</text><text x="78" y="350">WEST END</text></g>`
+}
+const geo=land()
+const roads=['M-30 256 C115 266 128 211 302 245','M302 245 C467 279 490 166 653 137','M653 137 C771 116 783 185 990 92']
+function segmentShapes(metric){
+const labels=[[152,147,235],[466,314,218],[767,60,135]]
+return analysis.rows.map((r,i)=>{
+ const [x,y,edge]=labels[i],dir=edge>y?1:-1,sel=chosen===i,d=roads[i],c=paint(r),score=fmt(r.score),w=Math.max(111,62+score.length*13)
+ return `<g role="button" tabindex="0" data-pick="${i}" aria-label="Segment ${ids[i]}, ${metric} ${score}" aria-pressed="${sel}"><g fill="none" stroke-linejoin="round"><path d="${d}" stroke="#fff" stroke-width="29"/>${sel?'<path d="'+d+'" stroke="#db8917" stroke-width="26"/><path d="'+d+'" stroke="#fff" stroke-width="19"/>':''}<path d="${d}" stroke="${c}" stroke-width="14"/><path d="${d}" stroke="#fff" stroke-width="1.5" stroke-dasharray="10 9" opacity=".85"/></g>
+ <path d="M${x} ${y} V${edge}" stroke="${sel?'#b37920':'#647887'}" stroke-width="2"/><circle cx="${x}" cy="${edge}" r="8" fill="${c}" stroke="#fff" stroke-width="3"/>
+ <g transform="translate(${x} ${y}) scale(${innerWidth<570?1.45:1})" font-size="22" font-weight="bold" text-anchor="middle"><rect x="${-w/2}" y="-24" width="${w}" height="48" rx="11" fill="${sel?'#102c3f':'white'}" stroke="${sel?'#eca337':'#b5c3c9'}" stroke-width="${sel?3:1.6}" filter="url(#shade)"/><text x="${-w/2+24}" y="8" fill="${sel?'#ffd284':'#096d67'}">${ids[i]}</text><path stroke="#9aaeb9" d="M${-w/2+45} -13v26"/><text x="22" y="8" fill="${sel?'white':'#142f40'}">${score}</text></g></g>`
+}).join('')
+}
+function drawMap(){
+ const m=$('map'),ratio=m.clientWidth/Math.max(1,m.clientHeight),vw=Math.max(930,Math.min(1150,ratio*360))/zoom,vh=vw/ratio;
+ const y=195-vh/2+panY,x=465-vw/2+panX
+ m.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${vw} ${vh}" role="group" aria-label="Example corridor"><defs><filter id="shade" x="-30%" y="-50%" width="160%" height="210%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#103345" flood-opacity=".18"/></filter></defs>${geo}${segmentShapes(mode==='iri'?'IRI':'MPI')}</svg>`
+ $('zin').disabled=zoom>=2.5;$('zout').disabled=zoom<=1
+ m.style.cursor=zoom>1?'grab':'default'
+}
+
+</script>
+<script>
+const $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)]
+const icons={map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',chart:'M3 3v18h18M6 15l5-6 4 3 6-8',table:'M3 4h18v16H3zM3 10h18m-18 5h18M10 4v16',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',upload:'M12 16V3m-5 5 5-5 5 5M3 16v5h18v-5',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',plus:'M5 12h14M12 5v14',minus:'M5 12h14',fit:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',sliders:'M3 6h4m5 0h9M3 17h10m5 0h3M12 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',check:'M4 12l5 5L20 6',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7h.01',close:'M5 5l14 14M19 5 5 19',print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z'}
+all('i[data-i]').forEach(el=>el.innerHTML='<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="'+icons[el.dataset.i]+'"/></svg>')
+let input=example,w=base,mode='mpi',chosen=1,analysis,tab=0,zoom=1,panX=0,panY=0,drag=null,moved=false
+const fmt=x=>x===null?'—':Number(x.toFixed(2)).toLocaleString('en-US'),colors=['#087e73','#376ec3','#ac6712'],names=['IRI','AADT','RFS'],titles=['Roughness (IRI)','Traffic (AADT)','User feedback (RFS)']
+const dot=c=>'<i class="dot" style="--co:'+c+'"></i>'
+const scale=r=>mode==='iri'?r.norm[0]:r.score
+function paint(r){if(r.score===null)return '#8c9ba7';let s=scale(r)/100;return 'rgb('+[144-142*s,208-147*s,195-127*s].map(Math.round).join(',')+')'}
+$('ranges').innerHTML=titles.map((t,i)=>'<label class="weight" style="--co:'+colors[i]+'"><span>'+dot(colors[i])+t+'<strong id="weight'+i+'"></strong></span><input type="range" aria-label="'+t+'" min="0" max="100" id="w'+i+'"></label>').join('')
+let startW
+names.forEach((_,i)=>{const slider=$('w'+i);slider.onpointerdown=()=>startW=w;slider.onpointerup=slider.onpointercancel=slider.onblur=()=>startW=null;slider.oninput=()=>{w=distribute(startW||w,i,+slider.value);render()}})
+function scenario(s){mode='mpi';w=s;show(0)}
+$('base').onclick=$('reset').onclick=()=>scenario(base);$('test').onclick=()=>scenario(test)
+all('[data-mode]').forEach(el=>el.onclick=()=>{mode=el.dataset.mode;render()})
+$('how').onclick=()=>$('method').showModal();$('print').onclick=()=>window.print()
+function show(t){
+ tab=t;['overview','sensitivity','data'].forEach((id,j)=>{$(id).hidden=t!==j;let el=all('nav button')[j];el.classList.toggle('active',j===t);el.setAttribute('aria-pressed',j===t)})
+ $('modes').hidden=t!==0;$('heading').textContent=['Maintenance priorities','Sensitivity analysis','Corridor data'][t]
+ render()
+}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i))
+function render(){
+ analysis=calc(input,w,mode)
+ $('badge').textContent=JSON.stringify(input)===JSON.stringify(example)?'Illustrative data':'Custom inputs'
+ if(tab===1)return sensitivity()
+ if(tab===2)return
+ const iri=mode==='iri',metric=iri?'IRI':'MPI'
+ all('[data-mode]').forEach(el=>{el.classList.toggle('on',el.dataset.mode===mode);el.setAttribute('aria-pressed',el.dataset.mode===mode)})
+ $('weights').classList.toggle('off',iri)
+ $('weights').querySelector('.switchline span').textContent=iri?'Weights inactive in IRI only':'Total weight'
+ names.forEach((n,i)=>{let s=$('w'+i);s.value=w[i];s.style.setProperty('--val',w[i]+'%');s.disabled=iri;$('weight'+i).textContent=w[i]+'%'})
+ for(let [id,v] of [['base',base],['test',test]])$(id).classList.toggle('chosen',!iri&&w.join()===v.join())
+ const valid=analysis.sorted.filter(r=>r.score!==null)
+ $('count').textContent=valid.length+' of 3 ranked'
+ $('key').innerHTML='Low '+metric+' <b></b> High '+metric;$('unrank').hidden=valid.length===3
+ $('rows').innerHTML='<div class="row labels"><span>Rank</span><span>Segment</span><span>IRI</span><span>AADT</span><span>'+metric+(iri?' (m/km)':' score')+'</span></div>'+analysis.sorted.map(r=>`<button class="row ${chosen===r.i?'selected':''}" data-pick="${r.i}" aria-pressed="${chosen===r.i}"><span>${r.rank??'—'}</span><strong>${dot(paint(r))} ${ids[r.i]}</strong><span>${fmt(r.raw[0])}</span><span>${fmt(r.raw[1])}</span><span class="meter"><span><b style="width:${scale(r)??0}%;background:${paint(r)}"></b></span><strong>${fmt(r.score)}</strong></span></button>`).join('')
+ const [a,b]=valid,unit=iri?' m/km':' MPI points'
+ $('insight').textContent=valid.length<2?'At least two ranked segments are needed for comparison.':a.rank===b.rank?'Shared lead for segments '+valid.filter(r=>r.rank===1).map(r=>ids[r.i]).join(', ')+'.':'Segment '+ids[a.i]+' leads '+ids[b.i]+' by '+fmt(a.score-b.score)+(!iri&&Math.abs(a.score-b.score-1)<1e-9?' MPI point':unit)+'. '+(iri?'Higher IRI means a rougher ride.':valid.length===3?'Test different weights to see whether the order changes.':'Unranked segments are excluded.')
+ const r=analysis.rows[chosen]
+ $('seg').textContent='Segment '+ids[chosen];$('score').textContent=r.score===null?'Unranked':metric+' '+fmt(r.score)+(iri?' m/km':'')
+ let missing=names.filter((n,j)=>r.raw[j]===null&&(!iri||j===0))
+ $('breakdown').innerHTML='<div class="grid labels"><span>Criterion</span><span>Input</span><span>Weight</span><span>Points</span></div>'+names.map((n,j)=>`<div class="grid"><span>${dot(colors[j])}${n}</span><span>${fmt(r.raw[j])}</span><span>${iri?'—':fmt(analysis.eff[j])+'%'}</span><strong>${iri||r.score===null?'—':fmt(r.pts[j])}</strong></div>`).join('')+
+ (r.score===null?'<p class="detail">'+(missing.length?'Missing '+missing.join(', ')+'.':'No weighted criterion varies.')+'</p>':iri?'<p class="detail">Ranked by measured roughness alone.</p>':'<div class="stack">'+r.pts.map((v,j)=>'<div style="width:'+v+'%;background:'+colors[j]+'"></div>').join('')+'</div><div class="detail">'+(analysis.eff.some((v,j)=>Math.abs(v-w[j])>1e-6)?'Weights adjusted for constant inputs. ':'')+'IRI in m/km · AADT in vehicles/day · RFS out of 100</div>')
+ drawMap()
+}
+function pick(e){const t=e.target.closest('[data-pick]');if(!t)return;if(moved&&e.type==='click'&&e.detail&&t.closest('#map')){moved=false;return}chosen=+t.dataset.pick;const area=t.closest('#map')?'#map':'#rows';render();if(!e.detail)document.querySelector(area+' [data-pick="'+chosen+'"]').focus({preventScroll:true})}
+$('overview').onclick=pick;$('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}}
+function focusMap(z){zoom=z;panX=(chosen-1)*280*(1-1/z);panY=(1-chosen)*60*(1-1/z);drawMap()}
+$('zin').onclick=()=>focusMap(Math.min(2.5,zoom+.5));$('zout').onclick=()=>focusMap(Math.max(1,zoom-.5));$('fit').onclick=()=>focusMap(1)
+$('map').onpointerdown=e=>{moved=false;if(zoom>1)drag=[e.clientX,e.clientY,panX,panY]}
+window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)<4)return;moved=true;const f=930/zoom/$('map').clientWidth;panX=Math.max(-315,Math.min(315,drag[2]-dx*f));panY=Math.max(-130,Math.min(130,drag[3]-dy*f));drawMap()})
+window.onpointerup=window.onpointercancel=()=>drag=null
+window.onresize=()=>{if(!tab)drawMap()}
+function sensitivity(){
+ const max=100-w[2],x=k=>65+790*k/(max||1),y=k=>305-k*2.73
+ $('expl').textContent='Feedback stays at '+w[2]+'%. Each percentage point added to roughness comes from traffic. The dashed line marks your current IRI weight of '+w[0]+'%.'
+ const series=Array.from({length:max+1},(_,k)=>calc(input,[k,max-k,w[2]]))
+ const pathColors=['#3478bf','#027a70','#bd6412']
+ let svg='<svg viewBox="0 0 910 380" role="img" aria-label="Maintenance priority index against roughness weight"><g font-size="16" fill="#495f6d">'
+ for(let i=0;i<=100;i+=20)svg+='<path stroke="#dce4e8" d="M65 '+y(i)+'h790"/><text x="50" text-anchor="end" y="'+(y(i)+5)+'">'+i+'</text>'
+ for(let i=0;i<=Math.min(5,max);i++){let k=Math.round(i*max/Math.min(5,max||1));svg+='<text x="'+x(k)+'" y="332" text-anchor="middle">'+k+'%</text>'}
+ svg+='<text x="18" y="16">MPI</text><text x="450" y="370" text-anchor="middle">IRI weight</text><path stroke="#758592" stroke-dasharray="6 5" d="M'+x(w[0])+' 24V304"/>'
+ let keys=''
+ ids.forEach((id,i)=>{let d='',next='M';series.forEach((a,k)=>{let v=a.rows[i].score;if(v===null){next='M';return}d+=next+x(k)+' '+y(v)+' ';next='L'})
+ if(d)svg+='<path fill="none" stroke-width="4" stroke="'+pathColors[i]+'" d="'+d+'"/>'
+ const score=series[w[0]].rows[i].score
+ if(score!==null)svg+='<circle cx="'+x(w[0])+'" cy="'+y(score)+'" r="6" fill="'+pathColors[i]+'" stroke="white" stroke-width="2"/>'
+ keys+='<span>'+dot(pathColors[i])+id+' · '+fmt(score)+'</span>'})
+ $('plot').innerHTML=max?svg+'</g></svg>':'<p>Reduce feedback below 100% to vary roughness and traffic.</p>';$('curvelegend').innerHTML=keys
+ const top=a=>a.sorted.filter(r=>r.rank===1).map(r=>ids[r.i]).join(' and ')
+ const current=top(series[w[0]])
+ const change=series.map((a,k)=>({k,lead:top(a)})).filter(a=>a.lead&&a.lead!==current).sort((a,b)=>Math.abs(a.k-w[0])-Math.abs(b.k-w[0]))[0]
+ $('cross').textContent=!current?'No ranking is available with these weights.':!max?'Feedback uses all the weight.':change?'Nearest change in first place at whole percentages: '+change.lead+' at '+change.k+'% IRI, '+(max-change.k)+'% traffic and '+w[2]+'% feedback.':'First place is unchanged across all available whole-percentage combinations.'
+ const ss=[['Table 10 weights',base],['More weight on IRI',test],['Your weights',w]]
+ $('compare').innerHTML='<table><thead><tr><th>Scenario</th><th>IRI</th><th>AADT</th><th>RFS</th><th>MPI A</th><th>MPI B</th><th>MPI C</th><th>First place</th></tr></thead><tbody>'+ss.map(([name,sw],i)=>{let a=calc(input,sw);return '<tr><td><button class="link" data-sc="'+i+'">'+name+'</button></td>'+sw.map(v=>'<td>'+v+'%</td>').join('')+a.rows.map(r=>'<td>'+fmt(r.score)+'</td>').join('')+'<td><strong>'+(top(a)||'—')+'</strong></td></tr>'}).join('')+'</tbody></table>'
+ all('[data-sc]').forEach(b=>b.onclick=()=>{scenario(ss[b.dataset.sc][1]);window.scrollTo(0,0)})
+}
+function fill(d){$('edit').innerHTML=d.map((row,i)=>'<tr><td>Segment '+ids[i]+'</td>'+row.map((v,j)=>'<td><input aria-label="'+ids[i]+' '+names[j]+'" id="in'+i+j+'" inputmode="decimal" value="'+(v??'')+'" placeholder="Missing"></td>').join('')+'</tr>').join('')}
+$('form').onsubmit=e=>{e.preventDefault();try{input=ids.map((id,i)=>names.map((n,j)=>validate(j,$('in'+i+j).value)));$('notice').textContent='';show(0)}catch(e){$('notice').textContent=e.message}}
+$('restore').onclick=()=>{fill(example);$('notice').textContent='Example restored in the form. Select Apply inputs to update the ranking.'}
+$('import').onclick=()=>$('infile').click()
+$('infile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>50000)throw Error('Choose a small CSV with three segments.');fill(parseCsv(await f.text()));$('notice').textContent='CSV loaded. Review the values, then select Apply inputs.'}catch(err){$('notice').textContent=err.message}e.target.value=''}
+function download(name,arr){let url=URL.createObjectURL(new Blob([arr.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.download=name+'.csv';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const heads=['segment','iri','aadt','rfs']
+$('template').onclick=()=>download('corridor-template',[heads,...example.map((r,i)=>[ids[i],...r])])
+$('csv').onclick=()=>{let a=calc(input,w),b=calc(input,w,'iri');download('pavement-priorities',[[...heads,'iri_normalized','aadt_normalized','iri_weight_pct','aadt_weight_pct','rfs_weight_pct','effective_iri_pct','effective_aadt_pct','effective_rfs_pct','mpi','mpi_rank','iri_rank','data_source'],...a.sorted.map(r=>[ids[r.i],...r.raw,...r.norm.slice(0,2),...w,...a.eff,r.score,r.rank,b.rows[r.i].rank,$('badge').textContent])])}
+fill(input);show(0)
+
+</script>
+</body></html>
